@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOMA | Experiência Gastronômica Sensorial</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons para Detalhes Finos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-dark: #0a0a0a; /* Preto Puro */
+            --bg-surface: #121212; /* Preto Carvão */
+            --color-primary: #f5f5f3; /* Off-White Gelo */
+            --color-muted: #8c8a85; /* Cinza Argila */
+            --color-accent: #c9a076; /* Ouro Champagne */
+            --color-accent-dim: rgba(201, 160, 118, 0.15);
+            --border: rgba(255, 255, 255, 0.05);
+            --transition-menu: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--color-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Efeito de Aparição Suave e Lenta */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-menu);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header Minimalista e Transparente */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition-menu);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            border-bottom-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: var(--transition-menu);
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-muted);
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: var(--transition-menu);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .btn-nav {
+            border-bottom: 1px solid var(--color-accent) !important;
+            padding: 4px 0 !important;
+            color: var(--color-primary) !important;
+        }
+
+        .btn-nav:hover {
+            color: var(--color-accent) !important;
+        }
+
+        /* Hero Section Atmosférica */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 180px 24px 80px 24px;
+            background: radial-gradient(circle at 80% 30%, rgba(201, 160, 118, 0.04) 0%, transparent 60%);
+        }
+
+        .hero-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            line-height: 1.1;
+            color: var(--color-primary);
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: var(--color-muted);
+            margin-bottom: 48px;
+            max-width: 500px;
+            line-height: 1.9;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-decoration: none;
+            transition: var(--transition-menu);
+            cursor: pointer;
+            border-radius: 0;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--bg-dark);
+            border: 1px solid var(--color-accent);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--color-accent);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-primary);
+        }
+
+        /* Instalação de Luz Abstrata (Simulando o Design de Interiores do Restaurante) */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .light-capsule {
+            width: 100%;
+            height: 540px;
+            max-width: 380px;
+            background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-dark) 100%);
+            border: 1px solid var(--border);
+            border-radius: 190px; /* Cápsula Perfeita Japandi */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-capsule::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 250px;
+            background: radial-gradient(ellipse, rgba(201, 160, 118, 0.12) 0%, transparent 70%);
+            top: 20%;
+            filter: blur(10px);
+        }
+
+        /* Menu / Filosofia Sensorial */
+        .philosophy {
+            padding: 160px 24px;
+            border-top: 1px solid var(--border);
+            background-color: var(--bg-dark);
+        }
+
+        .section-header {
+            max-width: 1300px;
+            margin: 0 auto 100px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--color-accent);
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .section-title h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            color: var(--color-primary);
+            font-weight: 300;
+        }
+
+        .section-desc {
+            max-width: 480px;
+            color: var(--color-muted);
+            font-size: 15px;
+        }
+
+        /* Grid do Menu Minimalista (Listagem Fina) */
+        .menu-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .menu-column h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--color-accent);
+            font-weight: 400;
+            margin-bottom: 40px;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .menu-item-header h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-line {
+            flex-grow: 1;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            margin: 0 16px;
+        }
+
+        .menu-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: var(--color-accent);
+        }
+
+        .menu-item p {
+            color: var(--color-muted);
+            font-size: 13px;
+            max-width: 85%;
+        }
+
+        /* Seção Curadoria de vinhos / Reserva */
+        .booking-section {
+            padding: 160px 24px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-surface);
+        }
+
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .booking-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .booking-info p {
+            color: var(--color-muted);
+            margin-bottom: 48px;
+            font-size: 15px;
+        }
+
+        .booking-contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent);
+        }
+
+        /* Formulário Invisível / Linhas Elegantes */
+        .booking-form {
+            background: var(--bg-dark);
+            padding: 60px;
+            border: 1px solid var(--border);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--color-muted);
+        }
+
+        .form-group input, .form-group select {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 0;
+            color: var(--color-primary);
+            font-size: 14px;
+            transition: var(--transition-menu);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-bottom-color: var(--color-accent);
+        }
+
+        .form-group select option {
+            background: var(--bg-dark);
+            color: var(--color-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            padding: 80px 24px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .hero-container, .menu-grid, .booking-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+            }
+            .hero-content h1 {
+                font-size: 52px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">SOMA<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#filosofia">O Conceito</a></li>
+                <li><a href="#menu">Menu Autoral</a></li>
+                <li><a href="#reserva" class="btn-nav">Reservar Mesa</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="filosofia">
+        <div class="hero-container">
+            <div class="hero-content reveal">
+                <h1>Uma jornada silenciosa pelos sabores da terra.</h1>
+                <p>O SOMA é uma ode ao essencial. Trabalhamos exclusivamente com ingredientes micro-locais e sazonais, transformados por técnicas milenares de fogo, cura e fermentação.</p>
+                <div class="cta-group">
+                    <a href="#reserva" class="btn btn-primary">Reservar Mesa</a>
+                    <a href="#menu" class="btn btn-secondary">Menu Degustação</a>
+                </div>
+            </div>
+            <div class="hero-visual reveal" style="transition-delay: 0.2s;">
+                <div class="light-capsule">
+                    <i data-lucide="compass" style="width: 48px; height: 48px; color: var(--color-accent); stroke-width: 1;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="philosophy" id="menu">
+        <div class="section-header reveal">
+            <div class="section-title">
+                <span>Curadoria Sazonal</span>
+                <h2>O Menu Autoral</h2>
+            </div>
+            <p class="section-desc">Nosso menu se transforma a cada ciclo lunar para garantir a integridade máxima de cada matéria-prima cultivada por nossos produtores parceiros.</p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Coluna Entrada & Principais -->
+            <div class="menu-column reveal">
+                <h3>Preparações da Terra</h3>
+                <div class="menu-list">
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4>Raízes Ancestrais</h4>
+                            <div class="menu-line"></div>
+                            <span class="menu-price">R$ 68</span>
+                        </div>
+                        <p>Variedades de tubérculos assados em carvão de oliveira, emulsão de alho negro e brotos orgânicos.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4>Cordeiro ao Fogo Primitivo</h4>
+                            <div class="menu-line"></div>
+                            <span class="menu-price">R$ 142</span>
+                        </div>
+                        <p>Corte maturado lentamente com infusão de ervas nativas, purê defumado de abóbora cabotiá e demi-glace.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Mar & Sobremesas -->
+            <div class="menu-column reveal" style="transition-delay: 0.1s;">
+                <h3>Colheita das Águas</h3>
+                <div class="menu-list">
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4>Vieiras e Névoa</h4>
+                            <div class="menu-line"></div>
+                            <span class="menu-price">R$ 98</span>
+                        </div>
+                        <p>Vieiras frescas grelhadas em crosta fina de pistache, dashi de cogumelos silvestres e espuma de mar.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header">
+                            <h4>Mar Costeiro</h4>
+                            <div class="menu-line"></div>
+                            <span class="menu-price">R$ 156</span>
+                        </div>
+                        <p>Peixe branco da costa selvagem selado na brasa, creme aveludado de castanhas e infusão de algas marinhas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservas -->
+    <section class="booking-section" id="reserva">
+        <div class="booking-container">
+            <div class="booking-info reveal">
+                <h2>Experiências limitadas a poucos assentos.</h2>
+                <p>Para manter o rigor e a intimidade da nossa entrega gastronômica, operamos exclusivamente sob reserva prévia direcionada por datas específicas.</p>
+                
+                <div class="booking-contacts">
+                    <div class="contact-item">
+                        <div class="icon-box">
+                            <i data-lucide="clock" style="stroke-width: 1.2;"></i>
+                        </div>
+                        <div>
+                            <p style="font-size: 10px; color: var(--color-muted);">Horários</p>
+                            <p style="font-size: 14px; font-weight: 500;">Terça a Sábado — 19h às 23h30</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon-box">
+                            <i data-lucide="map" style="stroke-width: 1.2;"></i>
+                        </div>
+                        <div>
+                            <p style="font-size: 10px; color: var(--color-muted);">Endereço</p>
+                            <p style="font-size: 14px; font-weight: 500;">Alameda Lorena, 1400 — Jardins, SP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-form reveal" style="transition-delay: 0.1s;">
+                <form id="reservationForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="visitorName">Nome do anfitrião</label>
+                            <input type="text" id="visitorName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="visitorPhone">Telefone</label>
+                            <input type="tel" id="visitorPhone" required placeholder="(11) 99999-9999">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingDate">Data de preferência</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestsCount">Número de convidados</label>
+                            <select id="guestsCount" required>
+                                <option value="1">01 convidado</option>
+                                <option value="2" selected>02 convidados</option>
+                                <option value="4">04 convidados</option>
+                                <option value="6">06 convidados</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 20px;">
+                        Solicitar Reserva <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <span>SOMA Gastronomia &bull; Cozinha de Origem</span>
+            <span>© 2026 SOMA. Reservas Exclusivas</span>
+        </div>
+    </footer>
+
+    <!-- JavaScript para Animações e Scroll -->
+    <script>
+        // Inicializa Lucide Icons
+        lucide.createIcons();
+
+        // Controle do Header Dinâmico
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Animação Reveal com Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            for (let i = 0; i < revealElements.length; i++) {
+                let windowHeight = window.innerHeight;
+                let elementTop = revealElements[i].getBoundingClientRect().top;
+                let elementVisible = 80;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    revealElements[i].classList.add('active');
+                }
+            }
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Feedback de Sucesso no Envio do Form
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            btn.innerHTML = 'Consultando Mesa...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = 'Pré-Reserva Solicitada';
+                btn.style.background = '#27272a'; // Sucesso minimalista escuro
+                btn.style.color = 'var(--color-accent)';
+                btn.style.opacity = '1';
+                event.target.reset();
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'var(--color-accent)';
+                    btn.style.color = 'var(--bg-dark)';
+                    btn.disabled = false;
+                    lucide.createIcons();
+                }, 4000);
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
